@@ -1,4 +1,6 @@
 <?php
+// JSONとして出力するヘッダーを設定
+header('Content-Type: application/json; charset=utf-8');
 class DataBaseInfomation
 {
     // DB情報
@@ -25,6 +27,12 @@ class DataBaseInfomation
     protected function __destruct()
     {
         $this->pdo = null;
+    }
+
+    protected function errorLog(PDOException $e){
+        http_response_code(500);
+        $json = json_encode(["error" => $e->getMessage()]);
+        echo $json;
     }
 }
 ?>

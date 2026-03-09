@@ -16,14 +16,21 @@ class Insert extends DataBaseInfomation
 
     public function executeInsert($title, $description)
     {
-        $sql = $this->pdo->prepare('insert into todo_entity (title, description) values(?,?)');
+        try {
+            $sql = $this->pdo->prepare('insert into todo_entity (title, description) values(?,?)');
 
-        // 値をバインド
-        $sql->bindValue(1, $title);
-        $sql->bindValue(2, $description);
+            // 値をバインド
+            $sql->bindValue(1, $title);
+            $sql->bindValue(2, $description);
 
-        // 実行
-        $sql->execute();
+            // 実行
+            $sql->execute();
+
+            $lastId = $this->pdo->lastInsertId();
+            echo $lastId;
+        } catch (PDOException $e) {
+            parent::errorLog($e);
+        }
     }
 }
 

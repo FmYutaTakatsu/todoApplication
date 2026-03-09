@@ -29,9 +29,7 @@ class TodoItem extends DataBaseInfomation
             $json = json_encode($results, JSON_UNESCAPED_UNICODE);
             echo $json;
         } catch (PDOException $e) {
-            http_response_code(500);
-            $json = json_encode(["error" => $e->getMessage()]);
-            echo $json;
+            parent::errorLog($e);
         }
     }
 }
